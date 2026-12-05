@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Parametric curve explorer</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101722;color:#e9eff8;font:16px system-ui,sans-serif}main{max-width:650px;margin:auto;padding:12px 14px 24px}h1{font-size:21px;margin:4px 0 12px}canvas{display:block;width:100%;aspect-ratio:1;background:#151f2d;border:1px solid #354458;border-radius:14px}section{background:#1b2635;border-radius:14px;padding:12px 15px;margin-top:12px}label{display:flex;justify-content:space-between;align-items:center;font-weight:600}output{color:#77e3dc;font-variant-numeric:tabular-nums}input[type=range]{width:100%;height:36px;margin:0;accent-color:#57d8ce;touch-action:pan-y} .ends{display:flex;justify-content:space-between;color:#a9b6c8;font-size:12px;margin-top:-4px;margin-bottom:10px} .buttons{display:flex;gap:8px}button,select{min-height:46px;border:1px solid #42536a;border-radius:10px;background:#26364a;color:white;font:inherit;padding:8px 12px}button{flex:1;cursor:pointer}button.primary{background:#57d8ce;color:#10232a;border:0;font-weight:700} .coords{display:flex;justify-content:space-between;font-size:13px;color:#b7c6da;margin-top:8px;font-variant-numeric:tabular-nums}details{font-size:13px;color:#bac9db;margin-top:12px;line-height:1.6}summary{cursor:pointer} .options{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.options label{font-size:14px;font-weight:400}input[type=checkbox]{width:20px;height:20px;accent-color:#57d8ce} .parameter-settings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}.parameter-settings label{display:flex;flex-direction:column;align-items:stretch;gap:4px;font-size:12px;color:#bac9db;font-weight:500}.parameter-settings select,.parameter-settings input{width:100%;min-width:0;min-height:44px;border:1px solid #42536a;border-radius:9px;background:#26364a;color:white;font:inherit;font-size:16px;padding:8px}.fraction{font-size:13px;color:#a9b6c8;margin:-4px 0 10px;min-height:18px}.rational-settings{margin-top:12px}.rational-settings[hidden]{display:none}.rational-settings label{font-size:13px;color:#bac9db}.rational-settings input{width:90px;min-height:44px;background:#26364a;color:white;border:1px solid #42536a;border-radius:9px;padding:8px;font:inherit}.note{font-size:12px;color:#a9b6c8;line-height:1.5;margin:5px 0 0}output{font-size:15px} .circle-key{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:#bac9db;margin-top:8px}.circle-key[hidden]{display:none}.circle-key span{display:flex;align-items:center;gap:5px}.circle-key i{display:inline-block;width:12px;height:12px;border:2px solid;border-radius:50%}.circle-toggle{justify-content:flex-start;gap:8px;min-height:44px;margin-top:8px;font-size:14px}</style></head><body><main><h1>Parametric curve explorer</h1><canvas id="plot" aria-label="Parametric curve plot"></canvas><div id="circleKey" class="circle-key" hidden><span><i style="color:#f4ae61"></i>Fixed: r = 1</span><span><i style="color:#9aaeff"></i>Rolling: r = <b id="rollingRadius"></b></span><span>• Tangency point</span></div><div class="coords"><span id="xy"></span><span id="status"></span></div><section><label for="delta">δ (delta)<output id="dv"></output></label><input id="delta" type="range" min="1" max="10" step="0.01" value="1.5"><div class="ends"><span>1</span><span>10</span></div><div class="parameter-settings"><label for="dmode">Mode<select id="dmode"><option value="continuous">Continuous</option><option value="rational" selected>Rational</option></select></label><label for="dstep">Slider step<input id="dstep" type="number" inputmode="decimal" min="0.0001" max="9" step="any" value="0.01"></label></div><div class="fraction" id="dfraction" aria-live="polite"></div><label for="beta">β (beta)<output id="bv"></output></label><input id="beta" type="range" min="0" max="10" step="0.01" value="2.33"><div class="ends"><span>0</span><span>10</span></div><div class="parameter-settings"><label for="bstep">Slider step<input id="bstep" type="number" inputmode="decimal" min="0.0001" max="10" step="any" value="0.01"></label></div><div class="rational-settings" id="rsettings" hidden><label for="denom">Maximum denominator <input id="denom" type="number" inputmode="numeric" min="1" max="1000" step="1" value="12"></label><p class="note">Rational mode finds the closest fraction with denominator at most this value. Slider positions remain decimal.</p></div><label for="phi">φ (parameter)<output id="pv"></output></label><input id="phi" type="range" min="0" max="1" step="0.001" value="1"><div class="ends"><span>0</span><span id="phiEnd">2π</span></div><div class="buttons"><button class="primary" id="play">▶ Trace</button><button id="full">Full curve</button><button id="reset">Reset</button></div><div class="options"><label><input id="guide" type="checkbox" checked> Show guide</label><label>Speed <select id="speed"><option value="16">0.5×</option><option value="8" selected>1×</option><option value="4">2×</option><option value="2">4×</option></select></label></div><label class="circle-toggle"><input id="loop" type="checkbox" checked> Loop animation</label><label class="circle-toggle"><input id="circles" type="checkbox" checked> Show rolling circles</label><p class="note" id="circleNote" hidden>The larger circle encloses the fixed circle and rolls without slipping. Its center orbits by δφ; its orientation changes by (δ−1)φ. The tracing arm has length βδ. In δ rational mode, if reduced δ = N/(N−1), a regular moving N-gon of circumradius βδ is also shown.</p></section><details><summary>Curve equations</summary>x = (δ − 1) sin(δφ) + βδ sin((δ − 1)φ)<br>y = (δ − 1) cos(δφ) + βδ cos((δ − 1)φ)<br>Continuous mode: 0 ≤ φ ≤ 2π. Rational mode: 0 ≤ φ ≤ 2πq for reduced δ = p/q, except β = 0 (single harmonic, period 2π/δ) or δ = 1 (constant point, no fundamental period; 2π used for display). Rational mode for δ uses an integer numerator/denominator pair for angular frequencies; β always uses the slider value directly; trigonometric evaluation uses browser floating-point arithmetic. Changing a slider step may snap its value to the new step grid.</details></main><script>
+const $=id=>document.getElementById(id), c=$("plot"), ctx=c.getContext("2d"), D=$("delta"), B=$("beta"), P=$("phi"), tau=2*Math.PI;
+let playing=false, last=0, progress=1, points=[], w=0,h=0, scale=1, raf=0;
+let N=2400, phiMax=tau; let d=1.5,b=2.33,df=null, polygonN=null;
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return Math.abs(a)}
+function nearest(v,max){let best=null,error=Infinity;for(let q=1;q<=max;q++){let p=Math.round(v*q),err=Math.abs(v-p/q);if(err<error-1e-13){best={p,q};error=err}}let g=gcd(best.p,best.q);return {p:best.p/g,q:best.q/g}}
+function fmt(v){return Number(v.toFixed(8)).toString()}
+function changeStep(slider,field){let v=Number(field.value);if(!Number.isFinite(v)||v<+field.min||v>+field.max){field.value=slider.step;return}slider.step=String(v);rebuild()}
+function configure(){
+  const max=Math.max(1,Math.min(1000,Math.round(+$("denom").value||12)));
+  df=$("dmode").value==='rational'?nearest(+D.value,max):null;
+  d=df?df.p/df.q:+D.value;
+  b=+B.value;
+  polygonN = df && df.q>0 && df.p===df.q+1 ? df.p : null;
+  $("rsettings").hidden=!df;
+  $("dfraction").textContent=df?`Using ${df.p}/${df.q} ≈ ${Number(d.toPrecision(9))}`:'Using slider value directly';
+}
+function point(t){let a=df?(df.p-df.q)/df.q:d-1, amp=b*d, u=df?df.p*(t/df.q):d*t, v=df?(df.p-df.q)*(t/df.q):a*t;return [a*Math.sin(u)+amp*Math.sin(v),a*Math.cos(u)+amp*Math.cos(v)]}
+function rebuild(){
+  configure();
+  phiMax=df?(d===1?tau:b===0?tau/d:tau*df.q):tau;
+  N=Math.max(2400,Math.ceil(64*Math.max(1,d)*phiMax/tau));
+  $("phiEnd").textContent=fmt(phiMax/Math.PI)+'π';
+  if(df){
+    $("dfraction").textContent += d===1 ? ' · Constant point (no fundamental period)' : ` · Period: ${fmt(phiMax/Math.PI)}π${b===0?' (2π/δ)':''}`;
+    if(polygonN) $("dfraction").textContent += ` · Polygon case: N = ${polygonN}`;
+  }
+  points=Array.from({length:N+1},(_,i)=>point(phiMax*i/N));
+  draw();
+}
+function resize(){let r=c.getBoundingClientRect(), ratio=window.devicePixelRatio||1;w=r.width;h=r.height;c.width=Math.round(w*ratio);c.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);draw()}
+function draw(){
+  if(!w||!points.length)return;
+  const show=$("circles").checked;
+  let curveBound=Math.max(.25,d-1+b*d), bound=Math.max(curveBound, show?2*d-1:0);
+  $("circleKey").hidden=!show; $("circleNote").hidden=!show; $("rollingRadius").textContent=fmt(d);
+  scale=(Math.min(w,h)/2-24)/bound;
+  const X=x=>w/2+x*scale, Y=y=>h/2-y*scale;
+  ctx.clearRect(0,0,w,h);
+  let raw=bound/4, base=10**Math.floor(Math.log10(raw)), step=base*[1,2,5,10].find(v=>v*base>=raw);
+  ctx.font='11px system-ui'; ctx.fillStyle='#8294ac'; ctx.strokeStyle='#26374b'; ctx.lineWidth=1;
+  for(let v=step;v<=bound*1.1;v+=step){for(let s of [-1,1]){let x=X(s*v),y=Y(s*v);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();ctx.fillText(Number((s*v).toPrecision(3)),x+3,h/2+13);ctx.fillText(Number((s*v).toPrecision(3)),w/2+4,y-4)}}
+  ctx.strokeStyle='#60728b'; ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.moveTo(0,h/2); ctx.lineTo(w,h/2); ctx.stroke(); ctx.fillText('x',w-13,h/2-6); ctx.fillText('y',w/2+7,12);
+  function path(end,color,width){ctx.beginPath();ctx.moveTo(X(points[0][0]),Y(points[0][1]));for(let i=1;i<=Math.floor(end*N);i++)ctx.lineTo(X(points[i][0]),Y(points[i][1]));let p=point(end*phiMax);ctx.lineTo(X(p[0]),Y(p[1]));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke()}
+  if($("guide").checked)path(1,'#42546b',1.4);
+  let p=point(progress*phiMax);
+  if(show){
+    const t=progress*phiMax, u=df?df.p*(t/df.q):d*t, v=df?(df.p-df.q)*(t/df.q):(d-1)*t, cx=(d-1)*Math.sin(u), cy=(d-1)*Math.cos(u), tx=-Math.sin(u), ty=-Math.cos(u), arm=b*d;
+    function circle(x,y,r,color,fill){ctx.beginPath();ctx.arc(X(x),Y(y),r*scale,0,tau);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=1.8;ctx.stroke()}
+    function line(x1,y1,x2,y2,color,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.moveTo(X(x1),Y(y1));ctx.lineTo(X(x2),Y(y2));ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([])}
+    function dot(x,y,color,r=3){ctx.beginPath();ctx.arc(X(x),Y(y),r,0,tau);ctx.fillStyle=color;ctx.fill()}
+    function polygon(centerX,centerY,radius,startAngle,sides,color){
+      if(!(sides>=2) || !(radius>0)) return;
+      const verts=[];
+      for(let k=0;k<sides;k++){
+        const ang=startAngle + k*tau/sides;
+        verts.push([centerX + radius*Math.sin(ang), centerY + radius*Math.cos(ang)]);
+      }
+      ctx.beginPath();
+      ctx.moveTo(X(verts[0][0]),Y(verts[0][1]));
+      for(let k=1;k<verts.length;k++) ctx.lineTo(X(verts[k][0]),Y(verts[k][1]));
+      ctx.closePath();
+      ctx.strokeStyle=color;
+      ctx.lineWidth=1.7;
+      ctx.stroke();
+      for(const [vx,vy] of verts){
+        line(centerX,centerY,vx,vy,color);
+        dot(vx,vy,color,3.5);
+      }
+    }
+    circle(cx,cy,d,'#9aaeff','#9aaeff0c');
+    circle(0,0,1,'#f4ae61','#f4ae6110');
+    line(0,0,cx,cy,'#f4ae61',[4,4]);
+    line(cx,cy,cx+d*Math.sin(v),cy+d*Math.cos(v),'#9aaeff',[4,4]);
+    if(polygonN && arm>0){
+      polygon(cx,cy,arm,v,polygonN,'#9aaeff');
+    } else {
+      line(cx,cy,p[0],p[1],'#9aaeff');
+    }
+    dot(0,0,'#f4ae61'); dot(cx,cy,'#9aaeff'); if(d>1)dot(tx,ty,'#ffffff',3.5);
+  }
+  path(progress,'#57d8ce',2.5);
+  ctx.beginPath(); ctx.arc(X(p[0]),Y(p[1]),4.5,0,tau); ctx.fillStyle='#9aaeff'; ctx.fill();
+  $("dv").textContent=fmt(+D.value); $("bv").textContent=fmt(+B.value); $("pv").textContent=(progress*phiMax/Math.PI).toFixed(3)+'π'; $("xy").textContent=`x: ${p[0].toFixed(3)}   y: ${p[1].toFixed(3)}`; $("status").textContent=Math.round(progress*100)+'% traced';
+}
+function stop(){playing=false;cancelAnimationFrame(raf);$("play").textContent=progress>=1?'▶ Trace':'▶ Resume'}
+function set(v){progress=v;P.value=v;draw()}
+function tick(t){if(!playing)return;if(last){const next=progress+(t-last)/(1000*+$("speed").value);set(next>=1&&$("loop").checked?next%1:Math.min(1,next))}last=t;if(progress>=1){stop();return}raf=requestAnimationFrame(tick)}
+$("play").onclick=()=>{if(playing){stop();return}if(progress>=1)set(0);playing=true;last=0;$("play").textContent='❚❚ Pause';raf=requestAnimationFrame(tick)};
+P.oninput=()=>{stop();set(+P.value);stop()};
+D.oninput=B.oninput=rebuild; $("dmode").onchange=rebuild; $("dstep").onchange=()=>changeStep(D,$("dstep")); $("bstep").onchange=()=>changeStep(B,$("bstep"));
+$("denom").onchange=()=>{$("denom").value=Math.max(1,Math.min(1000,Math.round(+$("denom").value||12)));rebuild()};
+$("guide").onchange=draw; $("circles").onchange=draw; $("full").onclick=()=>{stop();set(1);stop()};
+$("reset").onclick=()=>{stop();$("dmode").value='rational';$("dstep").value=$("bstep").value=D.step=B.step='0.01';$("denom").value=12;D.value=1.5;B.value=2.33;P.value=1;progress=1;$("guide").checked=true;$("circles").checked=true;$("loop").checked=true;$("speed").value=8;rebuild();stop()};
+rebuild(); resize(); new ResizeObserver(resize).observe(c);
+</script></body></html>

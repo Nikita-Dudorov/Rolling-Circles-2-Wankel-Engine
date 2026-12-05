@@ -1,0 +1,240 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An interactive mathematical exploration of rolling circles, closed curves and Wankel rotor geometry."><title>From Rolling Circles to the Wankel Engine</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><div class="eyebrow">AN INTERACTIVE MATHEMATICAL ESSAY</div><h1>From Rolling Circles<br>to the Wankel Engine</h1><p>How two rotating circles generate closed curves, rigid polygonal motion, and the geometry of a rotary engine.</p><nav><a href="#laboratory">Interactive laboratory</a><a href="#theory">Mathematical notes</a><a href="explorer.html">Standalone explorer</a></nav></div></header><main><section class="lab" id="laboratory"><h2>Interactive laboratory</h2><p>Move the sliders or play the animation to explore the housing and rotor together.</p><p><a class="button" href="explorer.html">Open full-screen explorer</a></p><iframe id="lab" src="explorer.html" title="Interactive rolling-circle geometry explorer"></iframe><p class="caption">The standalone explorer also works offline. For a printable version of the theory, use your browser's Print / Save as PDF command.</p></section><article id="theory">
+<h1 id="rolling-circles">1. Rolling circles</h1>
+<p>Normalize the radius of the fixed circle to one. Let the larger
+circle have radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\delta\ge1</annotation></semantics></math>,
+and let a tracing point be attached to it at distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mi>δ</mi></mrow><annotation encoding="application/x-tex">\beta\delta</annotation></semantics></math>
+from its center, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta\ge0</annotation></semantics></math>.
+The circles are internally tangent, so their centers are separated by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>δ</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=\delta-1</annotation></semantics></math>.</p>
+<p>Use angles measured clockwise from the positive vertical axis. If the
+moving center has orbital angle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>,
+its velocity at the contact point is canceled by the rotation of the
+larger circle when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo>=</mo><mi>δ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">a\,du=\delta\,dv</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+is the orientation of the moving circle. This is the no-slip condition.
+Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>δ</mi><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">u=\delta\phi</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">v=(\delta-1)\phi</annotation></semantics></math>,
+with both initial angles zero.</p>
+<p>The tracing point is the sum of the moving center and a rotating arm
+of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mi>δ</mi></mrow><annotation encoding="application/x-tex">\beta\delta</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>β</mi><mi>δ</mi><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>β</mi><mi>δ</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}x(\phi)&amp;=(\delta-1)\sin(\delta\phi)+\beta\delta\sin((\delta-1)\phi),\\y(\phi)&amp;=(\delta-1)\cos(\delta\phi)+\beta\delta\cos((\delta-1)\phi).\end{aligned}</annotation></semantics></math></p>
+<p>In complex notation, taking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>y</mi><mo>+</mo><mi>i</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">z=y+ix</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>β</mi><mi>δ</mi></mrow><annotation encoding="application/x-tex">R=\beta\delta</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mi>δ</mi><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>R</mi><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">z(\phi)=a\exp(i\delta\phi)+R\exp(i(\delta-1)\phi).</annotation></semantics></math></p>
+<p>The radius ratio controls both angular frequencies; the arm ratio
+controls the second amplitude. This is the geometry of an epitrochoid
+(up to the choice of orientation and phase).</p>
+<h1 id="why-the-curve-closes">2. Why the curve closes</h1>
+<p>Assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\delta&gt;1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta&gt;0</annotation></semantics></math>.
+A period
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+must satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϕ</mi><mo>+</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z(\phi+T)=z(\phi)</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>.
+Subtracting and dividing by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\exp(i(\delta-1)\phi)</annotation></semantics></math>
+gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mi>δ</mi><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">a(\exp(i\delta T)-1)\exp(i\phi)+R(\exp(i(\delta-1)T)-1)=0.</annotation></semantics></math></p>
+<p>The functions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\exp(i\phi)</annotation></semantics></math>
+are linearly independent (evaluate at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\phi=0,\pi</annotation></semantics></math>).
+Thus both coefficients vanish. Necessarily, and sufficiently,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>m</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\delta T=2\pi m,\qquad (\delta-1)T=2\pi n,</annotation></semantics></math></p>
+<p>for integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m,n</annotation></semantics></math>.
+Subtracting yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">T=2\pi k</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>m</mi><mo>−</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k=m-n</annotation></semantics></math>
+is a positive integer.</p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mi>p</mi><mi>/</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">\delta=p/q</annotation></semantics></math>
+in lowest terms, then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>k</mi><mo>=</mo><mi>q</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">pk=qm</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gcd(p,q)=1</annotation></semantics></math>,
+Euclid’s lemma implies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∣</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">q\mid k</annotation></semantics></math>.
+The smallest possible positive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>,
+and it indeed satisfies both conditions. Therefore</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>T</mi><mo>min</mo></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi>q</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{T_{\min}=2\pi q.}</annotation></semantics></math></p>
+<p>Equivalently, using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>ϕ</mi><mi>/</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">\theta=\phi/q</annotation></semantics></math>,
+the two integer harmonics are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>−</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p-q</annotation></semantics></math>,
+whose greatest common divisor is one.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Radius ratio</th>
+<th style="text-align: left;">Fundamental period</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">3/2</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">4\pi</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">4/3</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">6\pi</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">5/4</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">8\pi</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.33</mn><mo>=</mo><mn>133</mn><mi>/</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">1.33=133/100</annotation></semantics></math></td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">200\pi</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>An irrational
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>
+cannot have a positive common period: the same equations would imply
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mi>m</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">\delta=m/k</annotation></semantics></math>.
+Returning to a single point is not the definition of a period; a period
+repeats the entire parametrization. In this positive-amplitude model the
+starting point is also a maximum-radius point, so returning specifically
+to it requires both phases to return.</p>
+<p><strong>Degenerate cases.</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\delta&gt;1</annotation></semantics></math>,
+only the first harmonic remains, with period
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi><mi>/</mi><mi>δ</mi></mrow><annotation encoding="application/x-tex">2\pi/\delta</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\delta=1</annotation></semantics></math>,
+the point is constant, so there is no least positive period.</p>
+<h1 id="a-family-of-polygonal-rotors">3. A family of polygonal
+rotors</h1>
+<p>Suppose the frequency ratio is an integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">N\ge2</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>δ</mi><mrow><mi>δ</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mi>N</mi><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><menclose notation="box"><mrow><mi>δ</mi><mo>=</mo><mfrac><mi>N</mi><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mi>.</mi></mrow></menclose></mrow><annotation encoding="application/x-tex">\frac{\delta}{\delta-1}=N\quad\Longleftrightarrow\quad\boxed{\delta=\frac{N}{N-1}.}</annotation></semantics></math></p>
+<p>Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>ϕ</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t=\phi/(N-1)</annotation></semantics></math>.
+Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mi>N</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>R</mi><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mi>N</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">z(t)=a\exp(iNt)+R\exp(it),\qquad C(t)=a\exp(iNt).</annotation></semantics></math></p>
+<p>Consider a rigid regular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>-gon
+centered at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C(t)</annotation></semantics></math>,
+with circumradius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>.
+Its vertices are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>R</mi><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>2</mn><mi>π</mi><mi>j</mi><mi>/</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>j</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>N</mi><mo>−</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">V_j(t)=C(t)+R\exp(i(t+2\pi j/N)),\quad j=0,\ldots,N-1.</annotation></semantics></math></p>
+<p>Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>2</mn><mi>π</mi><mi>j</mi><mi>/</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mi>N</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\exp(iN(t+2\pi j/N))=\exp(iNt)</annotation></semantics></math>,
+we obtain the exact identity</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>V</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>2</mn><mi>π</mi><mi>j</mi><mi>/</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{V_j(t)=z(t+2\pi j/N).}</annotation></semantics></math></p>
+<p>Every vertex is on the same housing curve at every orientation.
+Adjacent vertices are separated by the constant distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>R</mi><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>/</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2R\sin(\pi/N)</annotation></semantics></math>,
+so this really is rigid motion. The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">N=2</annotation></semantics></math>
+limit is a segment with two opposite endpoints, not an ordinary
+polygon.</p>
+<p>The curve has rotational symmetry:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>2</mn><mi>π</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>i</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z(t+2\pi/(N-1))=\exp(2\pi i/(N-1))z(t)</annotation></semantics></math>.
+This is the origin of the usual
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N-1</annotation></semantics></math>-lobe
+geometry. Symmetry alone does not guarantee a simple,
+non-self-intersecting housing for every arm length.</p>
+<p><strong>Vertex contact is not a clearance proof.</strong> The
+identity establishes apex contact, not that every point of every polygon
+edge lies inside a simple housing. Actual rotor flank profiles,
+clearance, seals and manufacturing constraints require a separate
+envelope analysis. The simulator is a kinematic visualization, not an
+engineering design validator.</p>
+<h1 id="the-wankel-case">4. The Wankel case</h1>
+<p>For a triangular rotor choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">N=3</annotation></semantics></math>,
+hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\delta=3/2</annotation></semantics></math>.
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>ϕ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">t=\phi/2</annotation></semantics></math>
+and the default
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>2.33</mn></mrow><annotation encoding="application/x-tex">\beta=2.33</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.5</mn><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>i</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>3.495</mn><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>2</mn><mi>π</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">z(t)=0.5\exp(3it)+3.495\exp(it),\qquad 0\le t\le2\pi.</annotation></semantics></math></p>
+<p>The eccentricity is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">a=0.5</annotation></semantics></math>,
+the apex radius is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>3.495</mn></mrow><annotation encoding="application/x-tex">R=3.495</annotation></semantics></math>,
+and the trochoid constant is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mfrac><mi>R</mi><mi>a</mi></mfrac><mo>=</mo><mn>3</mn><mi>β</mi><mo>=</mo><mn>6.99</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">K=\frac{R}{a}=3\beta=6.99.</annotation></semantics></math></p>
+<p>The center rotates three times for one revolution of the rotor. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">\phi=2\pi</annotation></semantics></math>
+both harmonics reverse sign, so the tracing point is opposite its
+starting point. The full housing requires
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>4</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">\phi=4\pi</annotation></semantics></math>.
+The two extreme distances from the shaft center are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>+</mo><mi>a</mi><mo>=</mo><mn>3.995</mn></mrow><annotation encoding="application/x-tex">R+a=3.995</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>−</mo><mi>a</mi><mo>=</mo><mn>2.995</mn></mrow><annotation encoding="application/x-tex">R-a=2.995</annotation></semantics></math>.</p>
+<p>A real Wankel rotor has curved flanks; the straight triangular
+outline and spokes in this visualization show its apex kinematics, not
+its manufactured shape. No combustion or thermodynamic model is
+included.</p>
+<h1 id="explore-the-geometry">5. Explore the geometry</h1>
+<p>The explorer starts at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\delta=3/2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>2.33</mn></mrow><annotation encoding="application/x-tex">\beta=2.33</annotation></semantics></math>,
+with rational mode, circles and looping enabled. Orange denotes the
+fixed circle; blue denotes the moving circle, arms and rotor; turquoise
+denotes the traced path.</p>
+<p>Try switching to continuous mode: the interval returns to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,2\pi]</annotation></semantics></math>.
+In rational mode the app chooses the nearest fraction subject to the
+maximum denominator and automatically traces a full period. A displayed
+decimal is not necessarily the fraction used internally. Changing the
+step changes the slider grid, and increasing the denominator limit can
+make the curve much more complicated. Try
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\delta=2</annotation></semantics></math>
+for the segment,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.33</mn><annotation encoding="application/x-tex">1.33</annotation></semantics></math>
+with denominator limit 12 for the square, or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.25</mn><annotation encoding="application/x-tex">1.25</annotation></semantics></math>
+for the pentagon. Vary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+to change proportions without changing the two-harmonic period.</p>
+<p>The simulation uses floating-point trigonometry and finite curve
+sampling, so numerical rendering is approximate even when the frequency
+ratio is stored as an exact pair of integers.</p>
+</article></main><footer>From Rolling Circles to the Wankel Engine · A static mathematical exploration.</footer><script>const frame=document.getElementById('lab');frame.addEventListener('load',()=>{try{const doc=frame.contentDocument;const fit=()=>{frame.style.height=(doc.body.scrollHeight+2)+'px'};fit();new ResizeObserver(fit).observe(doc.querySelector('main'));}catch(e){/* Local file isolation: standalone link remains available. */}});</script></body></html>
